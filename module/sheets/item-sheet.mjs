@@ -37,7 +37,7 @@ export class BasicFantasyRPGItemSheet extends ItemSheet {
     // Use a safe clone of the item data for further operations.
     const itemData = context.item;
 
-    // Retrieve the roll data for TinyMCE editors.
+    // Retrieve the roll data for rich text editors.
     context.rollData = {};
     let actor = this.object?.parent ?? null;
     if (actor) {

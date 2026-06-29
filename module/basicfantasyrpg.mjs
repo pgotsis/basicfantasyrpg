@@ -7,6 +7,7 @@ import { BasicFantasyRPGItemSheet } from './sheets/item-sheet.mjs';
 // Import helper/utility classes and constants.
 import { preloadHandlebarsTemplates } from './helpers/templates.mjs';
 import { BASICFANTASYRPG } from './helpers/config.mjs';
+import { asElement } from './helpers/compat.mjs';
 
 /* -------------------------------------------- */
 /*  Init Hook                                   */
@@ -117,8 +118,12 @@ Hooks.once('ready', async function() {
 
 // Hide certain types from being created through the UI
 Hooks.on("renderDialog", (dialog, html) => {
-  let hiddenTypes = ["floor", "wall"];
-  Array.from(html.find("#document-create option")).forEach(i => {if (hiddenTypes.includes(i.value)) i.remove()});
+  const hiddenTypes = ["floor", "wall"];
+  const select = asElement(html).querySelector("#document-create");
+  if (!select) return;
+  Array.from(select.options).forEach(option => {
+    if (hiddenTypes.includes(option.value)) option.remove();
+  });
 });
 
 /* -------------------------------------------- */
@@ -156,7 +161,7 @@ Hooks.on('createActor', async function(actor) {
 Hooks.on('createToken', async function(token, options, id) {
   if (token.actor.type === 'monster') {
     let newHitPoints = new Roll(`${token.actor.system.hitDice.number}${token.actor.system.hitDice.size}+${token.actor.system.hitDice.mod}`);
-    await newHitPoints.evaluate({ async: true });
+    await newHitPoints.evaluate();
     token.actor.system.hitPoints.value = Math.max(1, newHitPoints.total);
     token.actor.system.hitPoints.max = Math.max(1, newHitPoints.total);
   }

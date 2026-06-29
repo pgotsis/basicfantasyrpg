@@ -1,4 +1,5 @@
 import {successChatMessage} from '../helpers/chat.mjs';
+import {asJQuery} from '../helpers/compat.mjs';
 import {onManageActiveEffect, prepareActiveEffectCategories} from '../helpers/effects.mjs';
 
 /**
@@ -66,7 +67,7 @@ export class BasicFantasyRPGActorSheet extends ActorSheet {
       this._prepareItems(context);
     }
 
-    // Add roll data for TinyMCE editors.
+    // Add roll data for rich text editors.
     context.rollData = context.actor.getRollData();
 
     // Prepare active effects
@@ -202,6 +203,7 @@ export class BasicFantasyRPGActorSheet extends ActorSheet {
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
+    html = asJQuery(html);
 
     // Render the item sheet for viewing/editing prior to the editable check.
     html.find('.item-edit').click(ev => {
@@ -299,10 +301,10 @@ export class BasicFantasyRPGActorSheet extends ActorSheet {
     const itemData = {
       name: name,
       type: type,
-      data: data
+      system: data
     };
     // Remove the type from the dataset since it's in the itemData.type prop.
-    delete itemData.data['type'];
+    delete itemData.system['type'];
 
     // Finally, create the item!
     return await Item.create(itemData, {parent: this.actor});
@@ -354,7 +356,7 @@ export class BasicFantasyRPGActorSheet extends ActorSheet {
     if (dataset.roll) {
       let label = dataset.label ? `<span class="chat-item-name">${game.i18n.localize('BASICFANTASYRPG.Roll')}: ${dataset.label}</span>` : '';
       let roll = new Roll(dataset.roll, this.actor.getRollData());
-      await roll.roll();
+      await roll.evaluate();
       label += successChatMessage(roll.total, dataset.targetNumber, dataset.rollUnder);
       roll.toMessage({
         speaker: ChatMessage.getSpeaker({ actor: this.actor }),

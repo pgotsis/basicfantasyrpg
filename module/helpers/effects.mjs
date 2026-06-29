@@ -1,9 +1,11 @@
+import {FVTT, getEffectImage, getEffectName, isEffectDisabled} from './compat.mjs';
+
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
  * @param {MouseEvent} event      The left-click event on the effect control
  * @param {Actor|Item} owner      The owning document which manages this effect
  */
- export function onManageActiveEffect(event, owner) {
+export function onManageActiveEffect(event, owner) {
   event.preventDefault();
   const a = event.currentTarget;
   const li = a.closest('li');
@@ -11,8 +13,9 @@
   switch ( a.dataset.action ) {
     case 'create':
       return owner.createEmbeddedDocuments('ActiveEffect', [{
-        label: 'New Effect',
-        icon: 'icons/svg/aura.svg',
+        ...(FVTT.isV14
+          ? {name: 'New Effect', img: 'icons/svg/aura.svg'}
+          : {label: 'New Effect', icon: 'icons/svg/aura.svg'}),
         origin: owner.uuid,
         'duration.rounds': li.dataset.effectType === 'temporary' ? 1 : undefined,
         disabled: li.dataset.effectType === 'inactive'
@@ -22,7 +25,7 @@
     case 'delete':
       return effect.delete();
     case 'toggle':
-      return effect.update({disabled: !effect.data.disabled});
+      return effect.update({disabled: !isEffectDisabled(effect)});
   }
 }
 
@@ -55,7 +58,12 @@ export function prepareActiveEffectCategories(effects) {
     // Iterate over active effects, classifying them into categories
     for ( let e of effects ) {
       e._getSourceName(); // Trigger a lookup for the source name
-      if ( e.data.disabled ) categories.inactive.effects.push(e);
+      e.sheet = {
+        name: getEffectName(e),
+        img: getEffectImage(e),
+        disabled: isEffectDisabled(e)
+      };
+      if ( isEffectDisabled(e) ) categories.inactive.effects.push(e);
       else if ( e.isTemporary ) categories.temporary.effects.push(e);
       else categories.passive.effects.push(e);
     }
