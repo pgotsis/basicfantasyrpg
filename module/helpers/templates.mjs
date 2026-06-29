@@ -13,5 +13,6 @@
     'systems/basicfantasyrpg/templates/actor/parts/actor-spells.html',
     'systems/basicfantasyrpg/templates/actor/parts/actor-features.html',
     'systems/basicfantasyrpg/templates/actor/parts/actor-floors.html',
+    'systems/basicfantasyrpg/templates/actor/parts/actor-effects.html',
   ]);
 };

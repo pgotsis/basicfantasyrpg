@@ -2,10 +2,10 @@
   "id": "basicfantasyrpg",
   "title": "Basic Fantasy RPG",
   "description": "The Basic Fantasy RPG system for FoundryVTT!",
-  "version": "r15",
+  "version": "r16",
   "compatibility": {
-    "minimum": "11",
-    "verified": "13"
+    "minimum": "13",
+    "verified": "14"
   },
   "authors": [
     {
@@ -17,6 +17,10 @@
       "name": "JugglinDan",
       "email": "jugglindan@gmail.com",
       "discord": "JugglinDan"
+    },
+    {
+      "name": "Panos Gotsis",
+      "email": "panos.gotsis@gmail.com"
     }
   ],
   "esmodules": ["module/basicfantasyrpg.mjs"],
@@ -39,12 +43,10 @@
     "distance": 5,
     "units": "ft"
   },
-  "gridDistance": 5,
-  "gridUnits": "ft",
   "primaryTokenAttribute": "hitPoints",
   "secondaryTokenAttribute": null,
-  "url": "https://github.com/orffen/basicfantasyrpg",
-  "manifest": "https://raw.githubusercontent.com/orffen/basicfantasyrpg/main/system.json",
-  "download": "https://github.com/orffen/basicfantasyrpg/archive/refs/tags/r15.zip",
+  "url": "https://github.com/pgotsis/basicfantasyrpg",
+  "manifest": "https://raw.githubusercontent.com/pgotsis/basicfantasyrpg/main/system.json",
+  "download": "https://github.com/pgotsis/basicfantasyrpg/archive/refs/tags/r16.zip",
   "license": "LICENSE.txt"
 }
